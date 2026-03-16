@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BridgeCare Home Solutions - Non-Medical Recovery Support in Denver</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c5282;
+            --secondary: #38a169;
+            --accent: #ed8936;
+            --dark: #1a202c;
+            --light: #f7fafc;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e3a5f;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(44, 82, 130, 0.2);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: #dd6b20;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(237, 137, 54, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #2c5282 0%, #38a169 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="20" fill="white" opacity="0.05"/><circle cx="80" cy="80" r="30" fill="white" opacity="0.03"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero .subheading {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        section.light {
+            background: var(--light);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: white;
+            text-align: center;
+        }
+
+        .mission-statement {
+            font-size: 1.3rem;
+            color: var(--text);
+            max-width: 700px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: var(--light);
+            border-left: 5px solid var(--secondary);
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .service-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .why-choose-content {
+            padding-right: 2rem;
+        }
+
+        .why-choose-list {
+            list-style: none;
+        }
+
+        .why-choose-list li {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .why-choose-list strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Trust Indicators */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .trust-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .trust-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .trust-card ul {
+            list-style: none;
+        }
+
+        .trust-card li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #2c5282 0%, #38a169 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .contact-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .contact-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-section a {
+            display: block;
+            color: #cbd5e0;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #cbd5e0;
+        }
+
+        /* Referral Section */
+        .referral-section {
+            background: linear-gradient(135deg, #38a169 0%, #2c5282 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .referral-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                gap: 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subheading {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .why-choose {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .why-choose-content {
+                padding-right: 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-section a {
+                display: inline-block;
+                margin: 0 0.5rem;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 {
+            margin-top: 2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">BridgeCare</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('services')">Services</a></li>
+                <li><a onclick="showPage('referral')">Referral Partner</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showPage('contact')">Contact Us</button>
+                <button class="btn btn-primary" onclick="showPage('services')">Services</button>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Non-Medical Recovery Support at Home</h1>
+                <p class="subheading">Helping individuals and families safely transition from hospital to home with short-term recovery care, postpartum household support, and non-medical home assistance throughout the Denver-Aurora metropolitan area</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('consultation')">Schedule a Consultation</button>
+                    <button class="btn btn-secondary" onclick="showPage('referral')">Refer a Patient</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission Section -->
+        <section class="mission">
+            <div class="container">
+                <h2>Our Mission</h2>
+                <div class="mission-statement">
+                    "BridgeCare Home Solutions provides structured, non-medical in-home support that promotes safety, comfort, and recovery during life's transition periods."
+                </div>
+                <p style="color: var(--text-light); font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+                    BridgeCare provides non-medical home care services designed to support individuals during recovery and transition periods. Our services supplement – but do not replace – medical or nursing care.
+                </p>
+            </div>
+        </section>
+
+        <!-- Services Overview -->
+        <section class="light">
+            <div class="container">
+                <h2>Our Services</h2>
+                <p class="section-subtitle">Specialized support for every stage of recovery</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Post-Operative Recovery Support</h3>
+                        <p>For individuals discharged from outpatient surgery centers, hospitals, and specialty clinics.</p>
+                        <ul>
+                            <li>Escort support after discharge</li>
+                            <li>Assistance getting settled at home</li>
+                            <li>Supervision during recovery</li>
+                            <li>Mobility assistance</li>
+                            <li>Meal prep & hydration reminders</li>
+                            <li>Light housekeeping</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>Postpartum & New Mother Support</h3>
+                        <p>Support for mothers recovering from childbirth, including C-section recovery.</p>
+                        <ul>
+                            <li>Light housekeeping & laundry</li>
+                            <li>Meal preparation</li>
+                            <li>Household assistance</li>
+                            <li>Non-clinical mobility support</li>
+                            <li>Pet care & walking</li>
+                            <li>Focus on rest & recovery</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>Non-Medical Home Care</h3>
+                        <p>For adults and seniors who need assistance with daily activities.</p>
+                        <ul>
+                            <li>Companionship & supervision</li>
+                            <li>Meal preparation</li>
+                            <li>Light housekeeping</li>
+                            <li>Transportation assistance</li>
+                            <li>Errands & pet care</li>
+                            <li>Daily activity support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who We Serve -->
+        <section>
+            <div class="container">
+                <h2>Who We Serve</h2>
+                <p class="section-subtitle">BridgeCare serves individuals and families who need short-term or transitional support at home</p>
+                <div class="why-choose">
+                    <div class="why-choose-content">
+                        <ul class="why-choose-list">
+                            <li>
+                                <strong>Post-Surgical Individuals</strong>
+                                <p>Patients discharged the same day after procedures who need temporary support while anesthesia, pain, or limited mobility affects independence.</p>
+                            </li>
+                            <li>
+                                <strong>New Mothers in Postpartum Recovery</strong>
+                                <p>Including mothers recovering from cesarean deliveries who need additional help with household responsibilities.</p>
+                            </li>
+                            <li>
+                                <strong>Adults & Seniors</strong>
+                                <p>Those needing assistance with daily activities but not requiring skilled nursing care.</p>
+                            </li>
+                            <li>
+                                <strong>Traveling Patients</strong>
+                                <p>The Denver-Aurora area attracts patients traveling for procedures who need temporary recovery support.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Why Choose BridgeCare?</h3>
+                        <ul class="why-choose-list">
+                            <li>
+                                <strong>Focus on Recovery</strong>
+                                <p>Specialized short-term recovery and transition support tailored to your needs.</p>
+                            </li>
+                            <li>
+                                <strong>Flexible Scheduling</strong>
+                                <p>Services scheduled in structured blocks that fit your recovery timeline.</p>
+                            </li>
+                            <li>
+                                <strong>Quick Access</strong>
+                                <p>Private-pay model enabling fast service without insurance delays.</p>
+                            </li>
+                            <li>
+                                <strong>Local & Trusted</strong>
+                                <p>Serving the Denver-Aurora community with relationships with leading healthcare providers.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="light">
+            <div class="container">
+                <h2>How It Works</h2>
+                <p class="section-subtitle">Four simple steps to recovery support</p>
+                <div class="how-it-works">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Initial Consultation</h3>
+                        <p>We learn about your recovery or household support needs through a confidential consultation.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Personalized Plan</h3>
+                        <p>Services are scheduled in structured service blocks tailored to your specific situation.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>In-Home Support</h3>
+                        <p>Our trained caregivers assist with recovery-focused non-medical tasks in your home.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Continued Care</h3>
+                        <p>We're available to adjust services as your recovery progresses and needs evolve.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Indicators -->
+        <section>
+            <div class="container">
+                <h2>Professional & Reliable Care</h2>
+                <p class="section-subtitle">Trusted by healthcare providers throughout the Denver-Aurora area</p>
+                <div class="trust-grid">
+                    <div class="trust-card">
+                        <h3>Professional & Reliable</h3>
+                        <ul>
+                            <li>✓ Clearly defined non-medical scope</li>
+                            <li>✓ Recovery-focused services</li>
+                            <li>✓ Structured service plans</li>
+                            <li>✓ Safety-trained caregivers</li>
+                        </ul>
+                    </div>
+                    <div class="trust-card">
+                        <h3>Responsible Operations</h3>
+                        <ul>
+                            <li>✓ Colorado guideline alignment</li>
+                            <li>✓ No clinical/nursing tasks</li>
+                            <li>✓ Comprehensive insurance</li>
+                            <li>✓ Worker's compensation</li>
+                        </ul>
+                    </div>
+                    <div class="trust-card">
+                        <h3>Relationship-Based Care</h3>
+                        <ul>
+                            <li>✓ Partnerships with surgery centers</li>
+                            <li>✓ Hospital discharge coordination</li>
+                            <li>✓ Specialty clinic referrals</li>
+                            <li>✓ OB/GYN network</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact CTA -->
+        <section id="consultation" class="contact-section">
+            <div class="container">
+                <h2>Need Recovery Support at Home?</h2>
+                <p>BridgeCare provides reliable non-medical assistance when individuals need extra help after surgery, during postpartum recovery, or while transitioning home.</p>
+                <div class="contact-buttons">
+                    <button class="btn btn-primary" onclick="showPage('contact')">Schedule a Consultation</button>
+                    <button class="btn btn-secondary" onclick="showPage('referral')">Refer a Patient</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <div style="margin-top: 80px; padding: 3rem 2rem;">
+            <div class="container">
+                <h2>Our Services</h2>
+                <p class="section-subtitle">Comprehensive non-medical home care support</p>
+
+                <div style="margin-top: 3rem;">
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">1. Post-Surgical Recovery Support</h3>
+                    <div class="service-card">
+                        <p>For individuals discharged from outpatient surgery centers, hospitals, and specialty clinics. Many patients are discharged the same day after procedures and may need temporary support while anesthesia, pain, or limited mobility affects independence.</p>
+                        <h4 style="margin-top: 1.5rem; color: var(--primary);">Services Include:</h4>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Escort support after discharge</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Assistance getting settled at home</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Supervision during the immediate recovery period</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Mobility assistance</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Meal preparation and hydration reminders</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Light housekeeping and errands</li>
+                        </ul>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">2. Postpartum & New Mother Household Support</h3>
+                    <div class="service-card">
+                        <p>Support for mothers recovering from childbirth, including C-section recovery. Our goal is to help new mothers focus on rest and recovery while we assist with household tasks.</p>
+                        <h4 style="margin-top: 1.5rem; color: var(--primary);">Services Include:</h4>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Light housekeeping and laundry</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Meal preparation</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Household assistance</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Non-clinical mobility support</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Pet care and walking support</li>
+                        </ul>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">3. Traditional Non-Medical Home Care</h3>
+                    <div class="service-card">
+                        <p>For adults and seniors who need assistance with daily activities but do not require skilled medical care.</p>
+                        <h4 style="margin-top: 1.5rem; color: var(--primary);">Services Include:</h4>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Companionship and supervision</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Meal preparation</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Light housekeeping</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Transportation assistance (non-clinical)</li>
+                            <li style="padding: 0.5rem 0;"><strong style="color: var(--secondary);">•</strong> Errands and pet care</li>
+                        </ul>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">4. Escort & Transportation Support</h3>
+                    <div class="service-card">
+                        <p>Non-medical accompaniment for appointments, errands, and recovery-related trips within the Denver-Aurora metropolitan area.</p>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; margin-bottom: 1rem;">5. Pet & Household Assistance</h3>
+                    <div class="service-card">
+                        <p>Daily household and pet care support to ensure your home environment supports your recovery and well-being.</p>
+                    </div>
+
+                    <div style="margin-top: 3rem; padding: 2rem; background: var(--light); border-radius: 8px; border-left: 5px solid var(--secondary);">
+                        <h4 style="color: var(--primary); margin-bottom: 1rem;">Important: Non-Medical Services</h4>
+                        <p style="color: var(--text-light);">All BridgeCare services are non-medical and do not include clinical or nursing care. Our caregivers are trained to support daily activities and household tasks while you recover. If you require medical or nursing care, BridgeCare services supplement but do not replace those services.</p>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 3rem;">
+                        <button class="btn btn-primary" onclick="showPage('contact')">Schedule a Consultation Today</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REFERRAL PARTNER PAGE -->
+    <div id="referral" class="page">
+        <div class="referral-section" style="margin-top: 80px;">
+            <div class="container">
+                <h2 style="color: white;">Partner with BridgeCare</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">We work closely with hospitals, outpatient surgery centers, specialty clinics, and OB/GYN practices to provide seamless recovery support for your patients.</p>
+
+                <div style="background: white; color: var(--text); padding: 3rem; border-radius: 12px; margin-top: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 2rem;">Why Partner with BridgeCare?</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                        <div style="text-align: left;">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">Streamlined Referrals</h4>
+                            <p>Simple referral process with rapid response times and clear communication.</p>
+                        </div>
+                        <div style="text-align: left;">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">Patient Satisfaction</h4>
+                            <p>Structured support enhances patient recovery outcomes and satisfaction.</p>
+                        </div>
+                        <div style="text-align: left;">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">Discharge Planning</h4>
+                            <p>Reliable partner for safe transitions from hospital to home.</p>
+                        </div>
+                        <div style="text-align: left;">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;">Professional Coordination</h4>
+                            <p>Clear communication and documentation supporting clinical continuity.</p>
+                        </div>
+                    </div>
+
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem; margin-top: 2rem;">Patient Eligibility Guidelines</h3>
+                    <p style="margin-bottom: 2rem; color: var(--text-light);">BridgeCare serves patients who:</p>
+                    <ul style="list-style: none; padding-left: 0; margin-bottom: 3rem;">
+                        <li style="padding: 0.75rem 0; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: var(--secondary); font-weight: bold;">✓</span> Are transitioning from hospital or outpatient facility to home</li>
+                        <li style="padding: 0.75rem 0; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: var(--secondary); font-weight: bold;">✓</span> Need temporary, non-medical household and recovery support</li>
+                        <li style="padding: 0.75rem 0; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: var(--secondary); font-weight: bold;">✓</span> Reside in the Denver-Aurora metropolitan area</li>
+                        <li style="padding: 0.75rem 0; padding-left: 2rem; position: relative;"><span style="position: absolute; left: 0; color: var(--secondary); font-weight: bold;">✓</span> Do not require skilled nursing or medical care</li>
+                    </ul>
+
+                    <h3 style="color: var(--primary); margin-bottom: 1.5rem;">How to Refer a Patient</h3>
+                    <p style="margin-bottom: 2rem; color: var(--text-light);">Referrals are simple and can be submitted through:</p>
+                    <div style="background: var(--light); padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                        <p style="margin-bottom: 1rem;"><strong style="color: var(--primary);">Phone:</strong> [Contact Number]</p>
+                        <p style="margin-bottom: 1rem;"><strong style="color: var(--primary);">Email:</strong> info@bridgecarehomesolutions.com</p>
+                        <p style="margin-bottom: 1rem;"><strong style="color: var(--primary);">Online Referral Form:</strong> Available below</p>
+                        <p style="margin-bottom: 0;"><strong style="color: var(--primary);">Business Hours:</strong> Monday-Friday, 8am-5pm MST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 3rem 2rem; background: var(--light);">
+            <div class="container">
+                <h3 style="color: var(--primary); text-align: center; margin-bottom: 2rem;">Quick Referral Form</h3>
+                <form class="referral-form" style="background: white; color: var(--text);">
+                    <div class="form-group">
+                        <label>Healthcare Provider Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Healthcare Facility</label>
+                        <input type="text" placeholder="Hospital/Clinic name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" placeholder="Patient name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Information</label>
+                        <input type="email" placeholder="Email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Patient Notes / Service Needs</label>
+                        <textarea placeholder="Describe patient's recovery needs and service requirements"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Referral</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div style="margin-top: 80px; padding: 3rem 2rem;">
+            <div class="container">
+                <h2>Get in Touch</h2>
+                <p class="section-subtitle">Schedule a consultation or ask us any questions</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem;">
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 2rem;">Contact Information</h3>
+                        
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Phone</h4>
+                            <p style="color: var(--text-light); font-size: 1.1rem;">
+                                <a href="tel:+17208675309" style="color: var(--primary); text-decoration: none;">+1 (720) 867-5309</a>
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Email</h4>
+                            <p style="color: var(--text-light); font-size: 1.1rem;">
+                                <a href="mailto:info@bridgecarehomesolutions.com" style="color: var(--primary); text-decoration: none;">info@bridgecarehomesolutions.com</a>
+                            </p>
+                        </div>
+
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Service Area</h4>
+                            <p style="color: var(--text-light);">Denver-Aurora Metropolitan Area, Colorado</p>
+                        </div>
+
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">Business Hours</h4>
+                            <p style="color: var(--text-light);">Monday - Friday: 8:00 AM - 5:00 PM MST<br>Saturday - Sunday: Closed</p>
+                        </div>
+
+                        <div style="padding: 1.5rem; background: var(--light); border-radius: 8px; margin-top: 2rem; border-left: 4px solid var(--secondary);">
+                            <p style="color: var(--text-light); margin: 0;">
+                                <strong style="color: var(--primary); display: block; margin-bottom: 0.5rem;">Emergency Support</strong>
+                                For urgent inquiries, please call our office directly. We respond to referrals within 24 business hours.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 style="color: var(--primary); margin-bottom: 2rem;">Send us a Message</h3>
+                        <form style="display: flex; flex-direction: column; gap: 1.5rem;">
+                            <div>
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--primary);">Your Name</label>
+                                <input type="text" placeholder="Full name" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem;" required>
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--primary);">Email</label>
+                                <input type="email" placeholder="your@email.com" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem;" required>
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--primary);">Phone</label>
+                                <input type="tel" placeholder="(720) 000-0000" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem;">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--primary);">Message</label>
+                                <textarea placeholder="Tell us about your needs..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; resize: vertical; min-height: 150px;" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.5rem; align-self: flex-start;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>BridgeCare</h4>
+                <p style="color: #cbd5e0;">Non-Medical Home Care Solutions serving the Denver-Aurora metropolitan area.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('services')">Services</a>
+                <a onclick="showPage('referral')">Referral Partners</a>
+                <a onclick="showPage('contact')">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <a href="tel:+17208675309">(720) 867-5309</a>
+                <a href="mailto:info@bridgecarehomesolutions.com">info@bridgecarehomesolutions.com</a>
+                <p style="margin-top: 1rem; color: #cbd5e0;">Denver-Aurora, Colorado</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BridgeCare Home Solutions. All rights reserved. | Non-Medical Home Care Services</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Close mobile menu
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // Mobile menu toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Form submission (basic handling)
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you! We will be in touch shortly.');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
